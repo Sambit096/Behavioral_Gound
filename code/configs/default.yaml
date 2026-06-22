@@ -1,0 +1,37 @@
+# BehaviorGround default configuration
+
+# Data paths (relative to EvoSci_Project root)
+data:
+  acc_csv: "Project4_Deep_ACC_Learning/data/acc_data.csv"
+  ema_csv: "Project4_Deep_ACC_Learning/data/healthy aging EMA study dataset.csv"
+  baseline_csv: "Project4_Deep_ACC_Learning/data/Healthy+Aging+Study_+Baseline+Survey_March+12,+2026_16.30.csv"
+
+# ACC encoder
+acc_input_dim: 3
+d_model: 64
+acc_nhead: 4
+acc_num_layers: 4
+window_size: 120  # minutes per window
+
+# EMA encoder
+ema_input_dim: 6
+d_ema: 32
+max_days: 14
+
+# Concept bottleneck
+num_obj_concepts: 3
+num_subj_concepts: 8
+grl_lambda: 1.0
+
+# Classifier
+num_classes: 2
+
+# Training
+lr: 0.001
+batch_size: 8
+num_epochs: 30
+alpha: 0.5   # weight for objective concept loss
+beta: 0.3    # weight for adversarial loss
+
+# Device
+device: "cpu"  # change to "cuda" if GPU available
